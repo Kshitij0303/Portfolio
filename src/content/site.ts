@@ -90,7 +90,7 @@ export const links = {
  * link preview (WhatsApp, LinkedIn...). If you add a custom domain, change it
  * here (or set NEXT_PUBLIC_SITE_URL in Vercel).
  */
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-kshitj.vercel.app";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-kshitijtungar.vercel.app";
 
 export const seo = {
   title: "Kshitij Tungar · Software & AI/ML Engineer",
