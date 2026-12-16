@@ -34,7 +34,7 @@ npm start        # serve the production build
    ```
 2. Sign in at https://vercel.com with GitHub, choose **Add New → Project** and import the repo.
    Vercel detects Next.js; keep the defaults and click **Deploy**.
-3. The live URL (e.g. `https://<project>.vercel.app`) is used automatically for SEO tags, the sitemap and the social preview image.
+3. The site address used for SEO tags, the sitemap and link previews is `siteUrl` in `src/content/site.ts`.
 4. **Custom domain (optional):** Project → Settings → Domains → add it and follow the DNS steps. Then add the environment variable
    `NEXT_PUBLIC_SITE_URL=https://yourdomain.com` (Settings → Environment Variables) and redeploy.
 5. Every later `git push` to `main` redeploys automatically.

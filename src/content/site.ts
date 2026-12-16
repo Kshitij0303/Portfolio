@@ -86,15 +86,11 @@ export const links = {
 };
 
 /**
- * Full public address of the site, used for SEO and the social preview.
- * On Vercel this is filled in automatically from the deployment, so you
- * only need it for a custom domain: set NEXT_PUBLIC_SITE_URL in Vercel.
+ * Full public address of the site, used for SEO tags, the sitemap and the
+ * link preview (WhatsApp, LinkedIn...). If you add a custom domain, change it
+ * here (or set NEXT_PUBLIC_SITE_URL in Vercel).
  */
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-kshitj.vercel.app";
 
 export const seo = {
   title: "Kshitij Tungar · Software & AI/ML Engineer",
