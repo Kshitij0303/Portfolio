@@ -14,7 +14,7 @@ export function Status({ status }: { status: Project["status"] }) {
       <span className="size-2 rounded-full bg-muted/60" />
     );
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-wide text-muted uppercase">
+    <span className="inline-flex items-center gap-2 text-xs text-muted">
       {dot}
       {status}
     </span>

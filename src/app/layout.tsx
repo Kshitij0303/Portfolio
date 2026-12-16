@@ -17,7 +17,7 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: seo.title, template: `%s · ${person.name}` },
+  title: { default: seo.title, template: `%s | ${person.name}` },
   description: seo.description,
   authors: [{ name: person.name, url: links.github }],
   creator: person.name,

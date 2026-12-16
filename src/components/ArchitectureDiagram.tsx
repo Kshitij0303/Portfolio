@@ -12,8 +12,7 @@ export function ArchitectureDiagram({ tiers, caption, title }: { tiers: Architec
         {tiers.map((tier, i) => (
           <li key={tier.label} className="flex flex-col">
             <div className="grid gap-3 rounded-xl border border-line bg-bg/70 p-3 sm:grid-cols-[9rem_1fr] sm:items-start sm:p-4">
-              <p className="text-label flex items-center gap-2 text-muted sm:pt-3">
-                <span className="text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+              <p className="text-label flex items-center gap-2 font-medium text-muted sm:pt-2.5">
                 {tier.label}
               </p>
               <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -23,7 +22,7 @@ export function ArchitectureDiagram({ tiers, caption, title }: { tiers: Architec
                     className="rounded-lg border border-line-strong/60 bg-surface px-3 py-2.5 transition-colors hover:border-accent/60"
                   >
                     <p className="text-sm font-medium">{n.title}</p>
-                    {n.detail ? <p className="mt-0.5 font-mono text-[0.68rem] leading-snug text-muted">{n.detail}</p> : null}
+                    {n.detail ? <p className="mt-0.5 text-xs leading-snug text-muted">{n.detail}</p> : null}
                   </li>
                 ))}
               </ul>

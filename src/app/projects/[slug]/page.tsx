@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
     title,
     description: p.tagline,
     alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: { title: `${title} · ${person.name}`, description: p.tagline, url: `/projects/${p.slug}`, type: "article" },
-    twitter: { title: `${title} · ${person.name}`, description: p.tagline },
+    openGraph: { title: `${title} | ${person.name}`, description: p.tagline, url: `/projects/${p.slug}`, type: "article" },
+    twitter: { title: `${title} | ${person.name}`, description: p.tagline },
   };
 }
 
@@ -50,12 +50,11 @@ function Paragraphs({ items }: { items: string[] }) {
   );
 }
 
-function Block({ id, n, title, children }: { id: string; n: number; title: string; children: React.ReactNode }) {
+function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <Reveal as="section" className="scroll-mt-24 border-t border-line py-12 sm:py-16">
       <div id={id} className="scroll-mt-24" />
-      <h2 className="mb-6 flex items-baseline gap-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-        <span className="font-mono text-sm font-normal text-accent-ink">{String(n).padStart(2, "0")}</span>
+      <h2 className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl">
         {title}
       </h2>
       {children}
@@ -82,7 +81,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
       <header className="grid gap-8 pt-10 pb-14 md:grid-cols-12">
         <div className="md:col-span-8">
           <div className="flex flex-wrap items-center gap-4">
-            <p className="text-label text-accent-ink">Case study {String(index + 1).padStart(2, "0")}</p>
+            <p className="text-label text-accent-ink">Case study</p>
             <Status status={p.status} />
           </div>
           <h1 className="mt-5 text-[clamp(2.75rem,9vw,6rem)] leading-[0.95] font-bold tracking-[-0.04em]">{p.title}</h1>
@@ -115,10 +114,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
       <div className="grid gap-10 lg:grid-cols-12">
         <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
           <ol className="sticky top-24 space-y-1 border-l border-line text-sm">
-            {sections.map((s, i) => (
+            {sections.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="-ml-px flex gap-3 border-l border-transparent py-1.5 pl-4 text-muted hover:border-accent hover:text-fg">
-                  <span className="font-mono text-xs text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+                <a href={`#${s.id}`} className="-ml-px flex border-l border-transparent py-1.5 pl-4 text-muted hover:border-accent hover:text-fg">
                   {s.label}
                 </a>
               </li>
@@ -127,19 +125,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
         </nav>
 
         <div className="min-w-0 lg:col-span-9">
-          <Block id="problem" n={1} title="Problem">
+          <Block id="problem" title="Problem">
             <Paragraphs items={cs.problem} />
           </Block>
 
-          <Block id="role" n={2} title="My role">
+          <Block id="role" title="My role">
             <Paragraphs items={cs.role} />
           </Block>
 
-          <Block id="architecture" n={3} title="Architecture">
+          <Block id="architecture" title="Architecture">
             <ArchitectureDiagram tiers={cs.architecture.tiers} caption={cs.architecture.caption} title={p.title} />
           </Block>
 
-          <Block id="tech" n={4} title="Tech choices">
+          <Block id="tech" title="Tech choices">
             <dl className="divide-y divide-line border-y border-line">
               {cs.techChoices.map((t) => (
                 <div key={t.tech} className="grid gap-2 py-4 sm:grid-cols-3 sm:gap-6">
@@ -152,7 +150,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
             </dl>
           </Block>
 
-          <Block id="challenges" n={5} title="Challenges">
+          <Block id="challenges" title="Challenges">
             <ul className="grid gap-4 sm:grid-cols-2">
               {cs.challenges.map((c) => (
                 <li key={c.title} className="rounded-xl border border-line p-5 transition-colors hover:border-line-strong">
@@ -165,7 +163,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
             </ul>
           </Block>
 
-          <Block id="outcome" n={6} title="Outcome">
+          <Block id="outcome" title="Outcome">
             <ul className="space-y-4 text-lg">
               {cs.outcome.map((o, i) =>
                 isTodo(o) ? (
@@ -182,7 +180,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
             </ul>
           </Block>
 
-          <Block id="screenshots" n={7} title="Screenshots">
+          <Block id="screenshots" title="Screenshots">
             {cs.screenshots.length ? (
               <div className="grid gap-6">
                 {cs.screenshots.map((s) => (

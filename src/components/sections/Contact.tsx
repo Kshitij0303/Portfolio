@@ -1,4 +1,4 @@
-import { links, person } from "@/content/site";
+import { links } from "@/content/site";
 import { has } from "@/lib/todo";
 import { CopyEmail } from "../CopyEmail";
 import { ArrowUpRight, Download, GitHub, LinkedIn } from "../Icons";
@@ -14,14 +14,13 @@ export function Contact() {
     <section id="contact" className="border-t border-line" aria-labelledby="contact-title">
       <div className="shell py-24 sm:py-32">
         <Reveal className="grid gap-12 md:grid-cols-12">
-          <p className="text-label text-muted md:col-span-3 md:pt-4">
-            <span className="text-accent-ink">06</span> / Contact
-          </p>
-          <div className="md:col-span-9">
+          <div className="md:col-span-12">
             <h2 id="contact-title" className="text-section max-w-3xl">
-              Hiring for software or AI/ML roles? Let&apos;s talk.
+              Get in touch
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-muted">{person.lookingFor}. Email is the fastest way to reach me.</p>
+            <p className="mt-4 max-w-xl text-lg text-muted">
+              I&apos;m looking for software engineering and AI/ML internships or fresher roles. Email is the fastest way to reach me.
+            </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
@@ -45,7 +44,7 @@ export function Contact() {
                     <span className="flex items-center gap-4">
                       {r.icon}
                       <span className="text-lg font-medium">{r.label}</span>
-                      <span className="hidden font-mono text-sm text-muted sm:inline">{r.handle}</span>
+                      <span className="hidden text-sm text-muted sm:inline">{r.handle}</span>
                     </span>
                     <ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none" />
                   </a>
@@ -61,7 +60,7 @@ export function Contact() {
                     <span className="flex items-center gap-4">
                       <Download />
                       <span className="text-lg font-medium">Resume</span>
-                      <span className="hidden font-mono text-sm text-muted sm:inline">PDF</span>
+                      <span className="hidden text-sm text-muted sm:inline">PDF</span>
                     </span>
                     <ArrowUpRight />
                   </a>

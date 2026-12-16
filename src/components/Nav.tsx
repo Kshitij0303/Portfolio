@@ -99,14 +99,13 @@ export function Nav() {
       {open ? (
         <div id="mobile-menu" className="border-t border-line md:hidden">
           <ul className="shell flex flex-col py-3">
-            {nav.map((n, i) => (
+            {nav.map((n) => (
               <li key={n.id}>
                 <Link
                   href={href(n.id)}
                   onClick={() => setOpen(false)}
                   className="flex items-baseline gap-4 py-3 font-display text-2xl font-semibold"
                 >
-                  <span className="font-mono text-xs text-accent-ink">0{i + 1}</span>
                   {n.label}
                 </Link>
               </li>

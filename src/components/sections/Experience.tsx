@@ -8,14 +8,14 @@ export function Experience() {
   return (
     <section id="experience" className="border-t border-line" aria-labelledby="experience-title">
       <div className="shell py-24 sm:py-32">
-        <SectionHeader index="02" label="Experience" title={<span id="experience-title">Where I&apos;ve worked.</span>} />
+        <SectionHeader id="experience-title" title="Experience" />
 
-        <ol className="md:ml-[25%]">
+        <ol className="max-w-3xl">
           {experience.map((e) => (
             <Reveal as="li" key={e.role + e.org} className="relative border-l border-line pb-4 pl-8">
               <span aria-hidden className="absolute top-2 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg" />
               <p className="text-label text-muted">
-                {e.period} · {e.location}
+                {e.period}, {e.location}
               </p>
               <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{e.role}</h3>
               <p className="mt-1 text-lg text-muted">{e.org}</p>

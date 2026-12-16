@@ -6,15 +6,15 @@ export function Education() {
   return (
     <section id="education" className="border-t border-line" aria-labelledby="education-title">
       <div className="shell py-24 sm:py-32">
-        <SectionHeader index="05" label="Education" title={<span id="education-title">Education.</span>} />
+        <SectionHeader id="education-title" title="Education" />
 
-        <ul className="space-y-4 md:ml-[25%]">
+        <ul className="max-w-3xl space-y-4">
           {education.map((e) => (
             <Reveal as="li" key={e.degree}>
               <article className="grid gap-6 rounded-2xl border border-line p-6 sm:grid-cols-3 sm:p-8">
                 <div className="sm:col-span-2">
                   <p className="text-label text-muted">
-                    {e.period} · {e.location}
+                    {e.period}, {e.location}
                   </p>
                   <h3 className="mt-3 text-2xl font-semibold tracking-tight">{e.degree}</h3>
                   <p className="mt-1 text-lg text-muted">{e.school}</p>

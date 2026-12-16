@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 /**
  * "Signal over noise": a field of jittered dots. A beam sweeps across it;
  * dots it passes snap into an ordered grid and glow in the accent colour,
- * then slowly drift back to noise. Pure canvas, no dependencies.
+ * then slowly drift back to noise. Dots also move away from the mouse.
+ * Pure canvas, no dependencies.
  *
  * - Pauses when off-screen or when the tab is hidden.
  * - Reduced motion: draws one still frame (half scanned, half noise).
@@ -15,6 +16,7 @@ import { useEffect, useRef } from "react";
 const SWEEP_MS = 3400;
 const PAUSE_MS = 2200;
 const DECAY_MS = 4800;
+const MOUSE_R = 130;
 
 type Dot = { gx: number; gy: number; jx: number; jy: number; a: number; order: number; mask: number };
 
@@ -45,6 +47,9 @@ export function ScanField({ className = "" }: { className?: string }) {
     let running = false;
     let visible = true;
     const start = performance.now();
+    let mouseX = 0;
+    let mouseY = 0;
+    let mouseOn = false;
     let last = start;
 
     function layout() {
@@ -88,10 +93,22 @@ export function ScanField({ className = "" }: { className?: string }) {
 
       for (const d of dots) {
         const o = d.order;
-        const x = d.gx + d.jx * (1 - o);
-        const y = d.gy + d.jy * (1 - o);
+        let x = d.gx + d.jx * (1 - o);
+        let y = d.gy + d.jy * (1 - o);
         const dx = Math.abs(d.gx - beamX);
-        const glow = dx < beamW ? 1 - dx / beamW : 0;
+        let glow = dx < beamW ? 1 - dx / beamW : 0;
+        // Push dots away from the cursor and light them up
+        if (mouseOn) {
+          const mx = x - mouseX;
+          const my = y - mouseY;
+          const dist = Math.hypot(mx, my);
+          if (dist < MOUSE_R && dist > 0.01) {
+            const f = 1 - dist / MOUSE_R;
+            x += (mx / dist) * f * 16;
+            y += (my / dist) * f * 16;
+            glow = Math.max(glow, f);
+          }
+        }
         const alpha = Math.min(1, (d.a * (1 - o) + 0.42 * o + glow * 0.5) * d.mask);
         if (alpha < 0.015) continue;
         const size = 1.5 + glow * 1.3;
@@ -122,7 +139,8 @@ export function ScanField({ className = "" }: { className?: string }) {
       const beamX = p <= 1 ? -beamW + p * (w + beamW * 2) : -9999;
 
       for (const d of dots) {
-        if (Math.abs(d.gx - beamX) < beamW * 0.5) d.order = 1;
+        const nearMouse = mouseOn && Math.hypot(d.gx - mouseX, d.gy - mouseY) < MOUSE_R * 0.8;
+        if (nearMouse || Math.abs(d.gx - beamX) < beamW * 0.5) d.order = 1;
         else if (d.order > 0) d.order = Math.max(0, d.order - dt / DECAY_MS);
       }
       draw(beamX, beamW);
@@ -166,11 +184,25 @@ export function ScanField({ className = "" }: { className?: string }) {
     const onVis = () => (document.hidden ? stop() : play());
     document.addEventListener("visibilitychange", onVis);
 
+    // The canvas ignores pointer events (so text stays clickable); track the mouse on the window.
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const r = canvas.getBoundingClientRect();
+      mouseX = e.clientX - r.left;
+      mouseY = e.clientY - r.top;
+      mouseOn = mouseX >= 0 && mouseY >= 0 && mouseX <= r.width && mouseY <= r.height;
+    };
+    const onLeave = () => (mouseOn = false);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+
     return () => {
       stop();
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 

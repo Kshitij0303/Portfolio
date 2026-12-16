@@ -46,7 +46,11 @@ export type Project = {
   title: string;
   /** One line shown on cards */
   tagline: string;
-  status: "Live" | "In progress" | "Built" | null;
+  status: "Live" | "In progress" | "Completed" | null;
+  /** Used by the filter buttons above the project list */
+  categories: ("Web" | "Mobile" | "AI/ML")[];
+  /** Image shown on the project card (optional) */
+  cover?: Screenshot;
   /** Context line, e.g. "Final-year project" */
   context?: Text;
   stack: string[];
@@ -63,12 +67,12 @@ export type Project = {
 export const person = {
   name: "Kshitij Tungar",
   firstName: "Kshitij",
-  role: "Software Engineer · AI/ML Engineer",
+  role: "Software Engineer (AI/ML)",
   lookingFor: "Intern or fresher roles in software engineering and AI/ML",
   location: "Pune, India",
   /** Line under your name in the hero */
   heroSub:
-    "Final-year B.Tech CSE student. I build full-stack products, from computer-vision pipelines to TLS scanners, and I write down what they can and can't do.",
+    "I'm a final-year Computer Science student in Pune. I build full-stack web and mobile apps, and I worked on computer vision during my research internship at COEP.",
   photo: {
     src: "/images/kshitij.jpg",
     alt: "Portrait of Kshitij Tungar in a navy polo shirt, arms crossed",
@@ -93,9 +97,9 @@ export const links = {
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-kshitijtungar.vercel.app";
 
 export const seo = {
-  title: "Kshitij Tungar · Software & AI/ML Engineer",
+  title: "Kshitij Tungar | Software Engineer",
   description:
-    "Portfolio of Kshitij Tungar, a final-year B.Tech CSE student in Pune building AI and security software: SecureSphere, TextileAI Pro, Grromio and more.",
+    "Kshitij Tungar is a final-year B.Tech CSE student in Pune. See his projects (SecureSphere, TextileAI Pro, Grromio, ScholarAI), experience and resume.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -104,15 +108,16 @@ export const seo = {
 
 export const about = {
   paragraphs: [
-    "I'm a final-year Computer Science student at Pimpri Chinchwad University, Pune. Most of what I build sits where AI meets everyday software: a platform that audits a website's HTTPS setup and explains every finding, a fabric-inspection app built during my research internship at COEP, and a salon booking platform with demand forecasting.",
-    "I care about software being honest about itself. My projects document their accuracy, their limits and the cases they get wrong, because that's what makes a result something you can act on.",
+    "I'm a final-year Computer Science student at Pimpri Chinchwad University in Pune. I like building projects from start to finish: the database, the API, and the screens people actually use.",
+    "A few things I've built: SecureSphere, a website security scanner (my final-year project); TextileAI Pro, a fabric inspection app from my internship at COEP; Grromio, a salon booking platform with a web and a mobile app; and a Shopify store for a poster brand as a freelance project.",
+    "Right now I'm looking for software engineering or AI/ML internships and fresher roles.",
     todo("Optional: a line about what you want to work on next, or what you do outside code"),
   ],
   facts: [
     { label: "Based in", value: "Pune, India" },
-    { label: "Studying", value: "B.Tech CSE · Semester VIII" },
-    { label: "Focus", value: "AI/ML · Security · Full-stack" },
-    { label: "Open to", value: "SE / AI-ML intern or fresher roles" },
+    { label: "Studying", value: "B.Tech CSE, Semester VIII" },
+    { label: "I build", value: "Web apps, mobile apps, ML projects" },
+    { label: "Open to", value: "Internships and fresher roles" },
   ],
 };
 
@@ -126,7 +131,7 @@ export const experience = [
     org: "R&D (ENTC), COEP Technological University",
     location: "Pune",
     period: "Jun – Sep 2026",
-    summary: "Built TextileAI Pro, an AI fabric inspection app.",
+    summary: "Built TextileAI Pro, an app that inspects fabric from a photo.",
     points: [
       "Built a computer-vision pipeline that estimates colour, weave pattern, fabric type and yarn density from a photo, and finds holes, stains, snags and blemishes.",
       "Trained a fabric-type classifier on OpenCLIP image embeddings (TextileClass-7, 7 types) and measured it on a held-out test split.",
@@ -166,6 +171,31 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 /**
+ * Which projects use each skill (project slugs). Clicking a skill on the site
+ * shows these projects. Every skill above should have an entry here.
+ */
+const all = ["securesphere", "textileai-pro", "grromio", "scholar-ai", "posterleague"];
+export const skillUsage: Record<string, string[]> = {
+  Python: ["securesphere", "textileai-pro", "grromio", "scholar-ai", "posterleague"],
+  JavaScript: ["securesphere", "grromio", "posterleague"],
+  Dart: ["scholar-ai"],
+  HTML5: ["securesphere", "grromio", "posterleague"],
+  CSS3: ["securesphere", "grromio", "posterleague"],
+  React: ["securesphere", "grromio"],
+  "Tailwind CSS": ["securesphere", "grromio"],
+  "Responsive design (Flexbox, Grid)": ["securesphere", "grromio", "posterleague"],
+  FastAPI: ["securesphere", "scholar-ai"],
+  Django: ["grromio"],
+  "REST APIs": ["securesphere", "grromio", "scholar-ai"],
+  SQL: ["grromio", "scholar-ai"],
+  PostgreSQL: ["grromio"],
+  MongoDB: ["securesphere"],
+  Git: all,
+  Docker: ["securesphere"],
+  Vercel: ["securesphere", "grromio"],
+};
+
+/**
  * Found in your repos but NOT yet confirmed by you.
  * Shown only in `npm run dev` (as TODO chips). Move any you're comfortable
  * being asked about in an interview into `skills` above, then delete it here.
@@ -191,10 +221,17 @@ export const projects: Project[] = [
     slug: "securesphere",
     title: "SecureSphere",
     tagline:
-      "Checks a website's HTTPS setup, explains every problem in plain English with a fix, and keeps watching monitored sites with email alerts.",
+      "Scans a website's HTTPS setup, explains each problem in plain English with a fix, and emails you if a site you monitor gets worse.",
     status: "Live",
-    context: "Final-year team project · I built the whole project",
+    context: "Final-year team project. I built the whole thing.",
     stack: ["React", "Tailwind CSS", "Vite", "FastAPI", "MongoDB", "sslyze", "Docker"],
+    categories: ["Web"],
+    cover: {
+      src: "/projects/securesphere/home.webp",
+      alt: "SecureSphere home page: headline 'Know if your website's HTTPS setup is safe' next to a sample scan result with grade B",
+      width: 1440,
+      height: 900,
+    },
     code: "https://github.com/Kshitij0303/securesphere",
     live: "https://securesphere-psi.vercel.app",
     caseStudy: {
@@ -245,11 +282,11 @@ export const projects: Project[] = [
       ],
       challenges: [
         {
-          title: "A scanner must not become an attack tool",
+          title: "Stopping misuse of the scanner",
           body: "A service that connects to any address a user types can be pointed at internal networks. Scans only reach public addresses: the IP is resolved and checked once, and every connection is pinned to that IP, which blocks DNS-rebinding tricks.",
         },
         {
-          title: "Proving the scanner is right",
+          title: "Testing that results are correct",
           body: "Accuracy tests scan badssl.com hosts whose problems are known in advance (expired certificate, wrong host, self-signed, untrusted root, TLS 1.0/1.1, RC4, no HTTPS redirect) and check the scanner reports exactly that.",
         },
         {
@@ -257,7 +294,7 @@ export const projects: Project[] = [
           body: "Passwords are hashed with bcrypt. Reset and confirmation links are single-use and expire, and only their hash is stored. Logins lock after repeated failures per email and per IP, and a password change ends all other sessions.",
         },
         {
-          title: "Free-tier hosting",
+          title: "Working on free hosting",
           body: "Render's free plan sleeps when idle, so the API cold-starts. A dedicated end-to-end test covers the cold-start path. The nightly monitoring job needs an always-on plan or an external scheduled trigger.",
         },
       ],
@@ -266,7 +303,15 @@ export const projects: Project[] = [
         "The API and website send the same security headers SecureSphere checks for.",
         todo("Add a real outcome if you have one: grade/marks, demo feedback, number of test cases, or users"),
       ],
-      screenshots: [],
+      screenshots: [
+        {
+          src: "/projects/securesphere/home.webp",
+          alt: "SecureSphere home page with the scan button and a sample result card",
+          caption: "Home page of the live site.",
+          width: 1440,
+          height: 900,
+        },
+      ],
     },
   },
 
@@ -275,10 +320,11 @@ export const projects: Project[] = [
     slug: "textileai-pro",
     title: "TextileAI Pro",
     tagline:
-      "Inspects fabric photos: colour, weave, fabric type and yarn density, finds visible defects, scores them with ASTM D5430 and writes a PDF report.",
-    status: "Built",
-    context: "Research internship · R&D (ENTC), COEP Technological University",
+      "Upload a photo of fabric and it finds the colour, weave, fabric type and visible defects, then creates a PDF inspection report.",
+    status: "Completed",
+    context: "Research internship at R&D (ENTC), COEP Technological University",
     stack: ["Python", "Streamlit", "OpenCV", "scikit-image", "scikit-learn", "PyTorch", "OpenCLIP", "ReportLab"],
+    categories: ["AI/ML"],
     code: "https://github.com/Kshitij0303/Textile_ai",
     live: todo("Add a demo link if the app is deployed (e.g. Streamlit Community Cloud)"),
     caseStudy: {
@@ -318,19 +364,19 @@ export const projects: Project[] = [
       ],
       challenges: [
         {
-          title: "Plain fabrics look alike",
+          title: "Similar-looking fabrics",
           body: "Cotton, viscose and polyester are hard to tell apart from a photo. Instead of always forcing a guess, the app reports \"Uncertain: A or B\" when the model's confidence is below a threshold validated on the test set.",
         },
         {
-          title: "Finding snags in a repeating weave",
+          title: "Finding small defects in a pattern",
           body: "A weave is a strong repeating texture, which hides small defects. The defect stage removes the weave using its 2-D FFT peaks; what's left highlights snags and broken yarns.",
         },
         {
-          title: "Honest measurements",
+          title: "Measurements depend on the photo",
           body: "Defect sizes and yarn density depend on the photo's real DPI, so the app asks for it and says so. A per-photo score is labelled as indicative, not an ASTM acceptance decision, which is judged on full rolls by a qualified inspector.",
         },
         {
-          title: "Fitting a model on a free server",
+          title: "Running the model on a free server",
           body: "The image model needs roughly 0.6–1 GB of memory. The ML packages are optional, CPU-only PyTorch keeps the install small, and an environment variable switches the model off if the server runs out of memory.",
         },
       ],
@@ -348,10 +394,11 @@ export const projects: Project[] = [
     slug: "grromio",
     title: "Grromio",
     tagline:
-      "A barber and salon platform: find nearby barbers, book multi-service appointments, and give salons analytics, inventory and demand forecasts.",
-    status: "Built",
+      "Book a barber near you from the web or the mobile app. Salons manage bookings, payments, stock and customers in one place.",
+    status: "Completed",
     context: todo("Context: personal project, team project, or client work? Your role?"),
     stack: ["React", "React Native (Expo)", "Django REST Framework", "PostgreSQL", "scikit-learn", "Razorpay"],
+    categories: ["Web", "Mobile"],
     code: "https://github.com/Kshitij0303/Grromio-main",
     live: todo("Add a live link if it's deployed"),
     caseStudy: {
@@ -398,19 +445,19 @@ export const projects: Project[] = [
       ],
       challenges: [
         {
-          title: "No double bookings",
+          title: "Preventing double bookings",
           body: "Two customers can try to book the same barber and slot at the same moment. Booking runs inside a database transaction with row-level locking (select_for_update), so concurrent attempts are serialised.",
         },
         {
-          title: "A forecast that doesn't cheat",
+          title: "Avoiding data leakage in the forecast",
           body: "All 12 lag and rolling features are shifted by one step so the model never sees the value it's predicting, and validation uses a chronological split (first 80% of dates to train, last 20% to validate).",
         },
         {
-          title: "Not assuming ML wins",
+          title: "Comparing with a simple baseline",
           body: "For each salon the system measures validation MAE for both the gradient-boosting model and a naïve day-hour baseline, and serves whichever is more accurate. It reports MAE, RMSE and R² without dressing R² up as a confidence score.",
         },
         {
-          title: "Multi-service time slots",
+          title: "Booking several services at once",
           body: "Bundled services and group bookings (1–5 people) block one continuous slot: the combined duration of all services times the number of guests. At-home visits are limited to a 3 km radius with a distance-based travel fee.",
         },
       ],
@@ -428,9 +475,10 @@ export const projects: Project[] = [
     slug: "scholar-ai",
     title: "ScholarAI",
     tagline:
-      "A study workspace: read PDFs beside an AI that explains, summarises, translates and turns any highlighted passage into flashcards or a quiz, running on local models.",
-    status: "Built",
+      "A study app: open a PDF, highlight any passage, and get an explanation, a summary, a translation, flashcards or a quiz.",
+    status: "Completed",
     stack: ["Flutter", "Dart", "Riverpod", "FastAPI", "SQLAlchemy", "Ollama (Qwen 2.5)"],
+    categories: ["Mobile", "AI/ML"],
     code: "https://github.com/Kshitij0303/scholar_ai-master",
   },
   {
@@ -441,6 +489,7 @@ export const projects: Project[] = [
     status: "In progress",
     context: "Freelance project",
     stack: ["Shopify Liquid", "JavaScript", "CSS", "Python", "Pillow"],
+    categories: ["Web"],
     code: "https://github.com/Kshitij0303/posterleague",
     live: todo("Add the store URL"),
   },

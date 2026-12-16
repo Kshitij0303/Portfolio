@@ -82,17 +82,14 @@
   font-weight: 700;
 }
 @utility text-section {
-  font-size: clamp(2rem, 5.5vw, 3.75rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-weight: 650;
 }
 @utility text-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 /* Link underline that draws in */

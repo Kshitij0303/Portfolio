@@ -37,12 +37,12 @@ export default function Image() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={svg} width={1200} height={630} alt="" style={{ position: "absolute", inset: 0 }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 72, width: "100%" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, color: "#8c948f", fontSize: 24, letterSpacing: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, color: "#8c948f", fontSize: 28 }}>
             <div style={{ width: 12, height: 12, borderRadius: 12, background: "#c4f24a" }} />
-            SOFTWARE ENGINEER · AI/ML ENGINEER · PUNE
+            Software Engineer · Pune, India
           </div>
           <div style={{ display: "flex", color: "#e9ecea", fontSize: 120, fontWeight: 700, letterSpacing: -5, lineHeight: 1, marginTop: 24 }}>
-            Kshitij Tungar<span style={{ color: "#c4f24a" }}>.</span>
+            Kshitij Tungar
           </div>
         </div>
       </div>
