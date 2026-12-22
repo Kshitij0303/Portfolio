@@ -74,10 +74,10 @@ export const person = {
   heroSub:
     "I'm a final-year Computer Science student in Pune. I build full-stack web and mobile apps, and I worked on computer vision during my research internship at COEP.",
   photo: {
-    src: "/images/kshitij.jpg",
-    alt: "Portrait of Kshitij Tungar in a navy polo shirt, arms crossed",
-    width: 960,
-    height: 1280,
+    src: "/images/kshitij.png",
+    alt: "Portrait of Kshitij Tungar",
+    width: 1254,
+    height: 1254,
   },
 };
 
